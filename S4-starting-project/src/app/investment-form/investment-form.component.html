@@ -1,0 +1,44 @@
+<form>
+  <div class="input-group">
+    <p>
+      <label for="init-inv">Inital Investment</label>
+      <input
+        type="number"
+        id="init-inv"
+        name="init-inv"
+        [(ngModel)]="investmentForm.initial_investment"
+      />
+    </p>
+    <p>
+      <label for="annual-inv">Annual Investment</label>
+      <input
+        type="number"
+        id="annual-inv"
+        name="annual-inv"
+        [(ngModel)]="investmentForm.annual_investment"
+      />
+    </p>
+  </div>
+  <div class="input-group">
+    <p>
+      <label for="exp-rtn">Expected Return</label>
+      <input
+        type="number"
+        id="exp-rtn"
+        name="exp-rtn"
+        [(ngModel)]="investmentForm.expected_return"
+      />
+    </p>
+    <p>
+      <label for="duration">Duration</label>
+      <input
+        type="number"
+        id="duration"
+        name="duration"
+        [(ngModel)]="investmentForm.duration"
+      />
+    </p>
+  </div>
+
+  <button type="button" (click)="onSubmit()">Calculate</button>
+</form>

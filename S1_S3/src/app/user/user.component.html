@@ -1,0 +1,6 @@
+<app-card>
+  <button [class.active] = "selected" (click) = "onClicked()" >
+    <img [src]="imagePath" />
+    <p>{{ user.name }}</p>
+  </button>
+</app-card>

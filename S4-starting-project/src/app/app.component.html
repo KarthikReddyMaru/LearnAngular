@@ -1,0 +1,11 @@
+<app-header />
+
+<app-investment-form (showReport) = "onShowReport($event)" />
+
+@if (investmentForm) {
+  <app-investment-report [investmentForm]="investmentForm" />
+} @else {
+  <p style="text-align: center">
+    Please enter some values and press 'Calculate'
+  </p>
+}

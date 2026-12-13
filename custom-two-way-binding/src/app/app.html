@@ -1,0 +1,22 @@
+<form>
+  <p>
+    <input
+      type="text"
+      id="width"
+      name="width"
+      [(ngModel)]="size().width"
+      (ngModelChange)="size.update((s) => ({ ...s, width: $event }))"
+    />
+  </p>
+  <p>
+    <input
+      type="text"
+      id="height"
+      name="height"
+      [(ngModel)]="size().height"
+      (ngModelChange)="size.update((s) => ({ ...s, height: $event }))"
+    />
+  </p>
+</form>
+
+<app-rect [(size)]="size" />

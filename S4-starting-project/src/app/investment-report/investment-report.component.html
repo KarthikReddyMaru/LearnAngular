@@ -1,0 +1,20 @@
+<table>
+    <thead>
+        <td>Year</td>
+        <td>Investment value</td>
+        <td>Interest (Year)</td>
+        <td>Total Interest</td>
+        <td>Invested Capital</td>
+    </thead>
+    <tbody>
+        @for (item of generateInvestmentReport(); track item.year) {
+            <tr>
+                <td>{{ item.year }}</td>
+                <td>{{ item.investmentValue | currency:"INR" }}</td>
+                <td>{{ item.interest | currency:"INR" }}</td>
+                <td>{{ item.totalInterest | currency:"INR" }}</td>
+                <td>{{ item.investedCapital | currency:"INR" }}</td>
+            </tr>
+        }
+    </tbody>
+</table>

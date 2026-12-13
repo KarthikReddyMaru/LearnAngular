@@ -1,0 +1,19 @@
+<section id="tasks">
+  <header>
+    <h2>{{ user?.name }}'s Tasks</h2>
+    <menu>
+      <button (click)="onAddingTask()" >Add task</button>
+    </menu>
+  </header>
+  <ul>
+    @for (task of userTasks; track task.id) {
+      <li>
+        <app-task [task] = "task" />
+      </li>
+    }
+  </ul>
+</section>
+
+@if (createTask) {
+  <app-add-task (cancelEvent)="onCancelAddTask()" [userId] = "user?.id" (addTask)="onAddTask($event)" />
+}
