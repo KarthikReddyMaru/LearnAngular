@@ -1,6 +1,5 @@
 import { Component, ElementRef, Inject, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TasksServiceToken } from '../../../main';
 import { TasksService } from '../tasks.service';
 
 @Component({
@@ -14,7 +13,7 @@ export class NewTaskComponent {
 
   private formEl = viewChild<ElementRef<HTMLFormElement>>('form');
 
-  constructor(@Inject(TasksServiceToken) private tasksService: TasksService) {}
+  constructor(@Inject(TasksService) private tasksService: TasksService) {}
 
   onAddTask(title: string, description: string) {
     this.tasksService.addTask({

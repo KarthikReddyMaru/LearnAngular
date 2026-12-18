@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 
-import { TasksServiceToken } from '../../../main';
+import { TasksService } from '../tasks.service';
 import { TaskItemComponent } from './task-item/task-item.component';
 
 @Component({
@@ -12,7 +12,7 @@ import { TaskItemComponent } from './task-item/task-item.component';
 })
 export class TasksListComponent {
   
-  private tasksService = inject(TasksServiceToken);
+  private tasksService = inject(TasksService);
 
   private selectedFilter = signal<string>('all');
   tasks = computed(() => {
