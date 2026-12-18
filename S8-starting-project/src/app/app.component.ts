@@ -1,9 +1,12 @@
+import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
+import { TemperaturePipe } from './temperature.pipe';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   templateUrl: './app.component.html',
+  imports: [DatePipe, TemperaturePipe]
 })
 export class AppComponent {
   currentDate = new Date();
