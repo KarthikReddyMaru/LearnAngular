@@ -5,7 +5,7 @@
       id="width"
       name="width"
       [(ngModel)]="size().width"
-      (ngModelChange)="size.update((s) => ({ ...s, width: $event }))"
+      (ngModelChange)="onWidthChange($event)"
     />
   </p>
   <p>

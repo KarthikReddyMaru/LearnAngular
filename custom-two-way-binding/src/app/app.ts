@@ -13,4 +13,8 @@ export class App {
 
   size = signal<{ "width": string, "height": string }>({ width: '100', height: '100' });
 
+  onWidthChange(width: string) {
+    this.size.update((s) => ({ ...s, width: width }));
+  }
+
 }
