@@ -1,6 +1,6 @@
 import { Component, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { filter, interval, map } from 'rxjs';
+import { filter, interval, map, Observable } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -15,7 +15,18 @@ export class AppComponent implements OnInit {
   counter$ = toObservable(this.counter)
 
   interval$ = interval(1000).pipe(map((val) => val * 1));
-  interval = toSignal(this.interval$);
+  interval = toSignal(this.interval$, { initialValue: 0 });
+
+  customIntervel$ = new Observable<number>((subscriber) => {
+    let counter = 0;
+    setInterval(() => {
+      if (counter > 10) {
+        subscriber.complete();
+      }
+      subscriber.next(counter);
+      counter++;
+    }, 1000);
+  });
 
   constructor() {
     // effect(() => {
@@ -30,8 +41,17 @@ export class AppComponent implements OnInit {
     // ).subscribe((val) => console.log(val));
     // this.destroyRef.onDestroy(() => sub.unsubscribe());
 
-    const sub = this.counter$.subscribe((val) => console.log(`Button is clicked ${val} times`));
-    this.destroyRef.onDestroy(() => sub.unsubscribe());
+    // const sub = this.counter$.subscribe((val) => console.log(`Button is clicked ${val} times`));
+    // this.destroyRef.onDestroy(() => sub.unsubscribe());
+
+    const subscription = this.customIntervel$.subscribe((val) => console.log(`Number: ${val}`));
+    this.destroyRef.onDestroy(() => subscription.unsubscribe());
+
+    setTimeout(() => {
+      console.log('Timer expired!');
+      const subscription = this.customIntervel$.subscribe((val) => console.log(`Number inside timeout: ${val}`));
+      this.destroyRef.onDestroy(() => subscription.unsubscribe());
+    }, 5000);
 
   }
 
