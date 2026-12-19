@@ -14,6 +14,8 @@ export class MessagesListComponent {
 
   get debugOutput() {
     console.log('[MessagesList] "debugOutput" binding re-evaluated.');
+    console.log('[MessagesList ', this.messages);
+    
     return 'MessagesList Component Debug Output';
   }
 }
