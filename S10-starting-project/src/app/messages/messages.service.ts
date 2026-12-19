@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -7,6 +8,7 @@ export class MessagesService {
 
   // messages = signal<string[]>([]);
   messages: string[] = [];
+  messages$ = new BehaviorSubject<string[]>([]);
 
   get allMessages() {
     // return this.messages.asReadonly();
@@ -18,8 +20,7 @@ export class MessagesService {
   addMessage(message: string) {
     // this.messages.update((msgs) => [...msgs, message]);
     this.messages = [...this.messages, message];
-    console.log(this.messages);
-    
+    this.messages$.next([...this.messages]);
   }
 
 }
