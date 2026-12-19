@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
 import { filter, interval, map } from 'rxjs';
 
 @Component({
@@ -8,16 +8,26 @@ import { filter, interval, map } from 'rxjs';
 })
 export class AppComponent implements OnInit {
 
-  private destroyRef = inject(DestroyRef);
+  // private destroyRef = inject(DestroyRef);
+  counter = signal(0);
 
-  constructor() { }
+  constructor() { 
+    effect(() => {
+      console.log(`Button is clicked ${this.counter()} times`);
+    });
+  }
 
   ngOnInit(): void {
-    const sub = interval(1000).pipe(
-      map((val) => val * 2),
-      filter(val => val % 5 === 0)
-    ).subscribe((val) => console.log(val));
-    this.destroyRef.onDestroy(() => sub.unsubscribe());
+    // const sub = interval(1000).pipe(
+    //   map((val) => val * 2),
+    //   filter(val => val % 5 === 0)
+    // ).subscribe((val) => console.log(val));
+    // this.destroyRef.onDestroy(() => sub.unsubscribe());
+  }
+
+
+  onClick() {
+    this.counter.update(c => c + 1);
   }
 
 }
