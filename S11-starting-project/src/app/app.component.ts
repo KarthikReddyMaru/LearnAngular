@@ -1,5 +1,5 @@
 import { Component, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
-import { toObservable } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { filter, interval, map } from 'rxjs';
 
 @Component({
@@ -13,6 +13,9 @@ export class AppComponent implements OnInit {
 
   counter = signal(0);
   counter$ = toObservable(this.counter)
+
+  interval$ = interval(1000).pipe(map((val) => val * 1));
+  interval = toSignal(this.interval$);
 
   constructor() {
     // effect(() => {
