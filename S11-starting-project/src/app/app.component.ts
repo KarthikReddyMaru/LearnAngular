@@ -1,4 +1,5 @@
 import { Component, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
 import { filter, interval, map } from 'rxjs';
 
 @Component({
@@ -8,13 +9,15 @@ import { filter, interval, map } from 'rxjs';
 })
 export class AppComponent implements OnInit {
 
-  // private destroyRef = inject(DestroyRef);
-  counter = signal(0);
+  private destroyRef = inject(DestroyRef);
 
-  constructor() { 
-    effect(() => {
-      console.log(`Button is clicked ${this.counter()} times`);
-    });
+  counter = signal(0);
+  counter$ = toObservable(this.counter)
+
+  constructor() {
+    // effect(() => {
+
+    // });
   }
 
   ngOnInit(): void {
@@ -23,6 +26,10 @@ export class AppComponent implements OnInit {
     //   filter(val => val % 5 === 0)
     // ).subscribe((val) => console.log(val));
     // this.destroyRef.onDestroy(() => sub.unsubscribe());
+
+    const sub = this.counter$.subscribe((val) => console.log(`Button is clicked ${val} times`));
+    this.destroyRef.onDestroy(() => sub.unsubscribe());
+
   }
 
 
