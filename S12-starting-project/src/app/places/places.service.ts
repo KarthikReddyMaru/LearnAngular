@@ -47,7 +47,7 @@ export class PlacesService {
     return this.httpClient.delete(this.baseUrl + '/user-places/' + place.id)
       .pipe(tap({
         next: (val) => this.userPlaces.update(places => places.filter(p => p.id !== place.id))
-      }))
+      }));
   }
 
   private fetchPlaces(path: string, msg: string): Observable<Place[]> {
