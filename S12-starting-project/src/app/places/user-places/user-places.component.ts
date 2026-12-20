@@ -1,9 +1,9 @@
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 
+import { Place } from '../place.model';
 import { PlacesContainerComponent } from '../places-container/places-container.component';
 import { PlacesComponent } from '../places.component';
 import { PlacesService } from '../places.service';
-import { Place } from '../place.model';
 
 @Component({
   selector: 'app-user-places',
@@ -28,6 +28,9 @@ export class UserPlacesComponent implements OnInit {
         error: (e: Error) => this.error.set(e.message)
       });
     this.destroyRef.onDestroy(() => { subscription.unsubscribe() });
+  }
 
+  onSelectPlace(place: Place) {
+    this.placesService.removeUserPlace(place).subscribe();
   }
 }
