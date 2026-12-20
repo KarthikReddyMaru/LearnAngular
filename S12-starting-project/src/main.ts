@@ -1,33 +1,38 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 
+import { HttpEvent, HttpEventType, HttpHandlerFn, HttpRequest, provideHttpClient, withInterceptors } from '@angular/common/http';
+import { Observable, tap } from 'rxjs';
 import { AppComponent } from './app/app.component';
-import { HTTP_INTERCEPTORS, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest, provideHttpClient, withInterceptors, withInterceptorsFromDi } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { Injectable, InjectionToken } from '@angular/core';
 
 
-@Injectable()
-class LoggingInterceptor implements HttpInterceptor {
 
-    intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-        console.log("[REQUEST OUTGOING]");
-        const newReq = req.clone({
-            setHeaders: {
-                'Authorization': 'Basic sample:ample'
-            }
-        });
-        return next.handle(newReq);
-    }
-
+function authInterceptorFn(req: HttpRequest<any>, next: HttpHandlerFn): Observable<HttpEvent<any>> {
+    console.log("[ADDED AUTH]");
+    const newReq = req.clone({
+        setHeaders: {
+            'Authorization': 'Basic sample:ample'
+        }
+    });
+    return next(newReq).pipe(tap({
+        next: (event) => {
+            console.log('[AUTH] OTHER EVENTS', event.type);
+            if (event.type === HttpEventType.Response)
+                console.log("[AUTH INTERCEPTOR PIPE]");
+        }
+    }));
 }
 
+function logInterceptorFn(req: HttpRequest<unknown>, next: HttpHandlerFn): Observable<HttpEvent<any>> {
+    console.log('[LOG] REQUEST OUTGOING');
+    return next(req).pipe(tap({
+        next: (event) => {
+            console.log('[LOG] Response ', event.type);
+        }
+    }));
+}
 
 bootstrapApplication(AppComponent, {
     providers: [provideHttpClient(
-        withInterceptorsFromDi()
-    ), {
-        provide: HTTP_INTERCEPTORS,
-        useClass: LoggingInterceptor,
-        multi: true
-    }]
+        withInterceptors([authInterceptorFn, logInterceptorFn])
+    )]
 }).catch((err) => console.error(err));
