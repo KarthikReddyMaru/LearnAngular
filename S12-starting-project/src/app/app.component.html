@@ -1,3 +1,7 @@
+@if (error(); as errorMessage) {
+  <app-error-modal title="An error occured" [message]= "errorMessage" />
+}
+
 <header>
   <img src="logo.png" alt="Stylized globe" />
   <h1>PlacePicker</h1>

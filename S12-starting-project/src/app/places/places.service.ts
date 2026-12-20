@@ -3,6 +3,7 @@ import { DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { Place } from './place.model';
 import { HttpClient } from '@angular/common/http';
 import { catchError, map, Observable, tap, throwError } from 'rxjs';
+import { ErrorService } from '../shared/modal/error-modal/error.service';
 
 @Injectable({
   providedIn: 'root',
@@ -10,6 +11,7 @@ import { catchError, map, Observable, tap, throwError } from 'rxjs';
 export class PlacesService {
 
   private httpClient = inject(HttpClient);
+  private errorService = inject(ErrorService);
 
   private baseUrl = 'http://localhost:3000';
   private userPlaces = signal<Place[]>([]);
@@ -33,6 +35,9 @@ export class PlacesService {
             if (!this.userPlaces().some(p => p.id == place.id)) {
               this.userPlaces.update(places => [...places, place]);
             }
+          },
+          error: (err) => {
+            this.errorService.setError('Unable to add to fav list');
           }
         })
       );
