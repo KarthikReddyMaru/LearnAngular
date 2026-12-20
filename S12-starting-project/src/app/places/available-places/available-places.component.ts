@@ -1,10 +1,9 @@
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 
 import { Place } from '../place.model';
-import { PlacesComponent } from '../places.component';
 import { PlacesContainerComponent } from '../places-container/places-container.component';
-import { HttpClient } from '@angular/common/http';
-import { catchError, map, Observable, of, retry } from 'rxjs';
+import { PlacesComponent } from '../places.component';
+import { PlacesService } from '../places.service';
 
 @Component({
   selector: 'app-available-places',
@@ -15,7 +14,7 @@ import { catchError, map, Observable, of, retry } from 'rxjs';
 })
 export class AvailablePlacesComponent implements OnInit {
 
-  private httpClient = inject(HttpClient);
+  private placesService = inject(PlacesService);
   private destroyRef = inject(DestroyRef);
 
   places = signal<Place[] | undefined>(undefined);
@@ -23,16 +22,7 @@ export class AvailablePlacesComponent implements OnInit {
   error = signal<string | undefined>(undefined);
 
   ngOnInit(): void {
-    const subscription = this.httpClient
-      .get<{ places: Place[] }>('http://localhost:3000/places', { observe: 'response' })
-      .pipe(
-        retry(2),
-        map(res => res.body?.places),
-        catchError((err, obs) => {
-          console.log(err);
-          throw new Error('Something went wrong');
-        })
-      )
+    const subscription = this.placesService.loadAvailablePlaces()
       .subscribe({
         next: (res) => { this.places.set(res); },
         complete: () => this.loading.set(false),
@@ -41,6 +31,7 @@ export class AvailablePlacesComponent implements OnInit {
     this.destroyRef.onDestroy(() => { subscription.unsubscribe() });
   }
 
-
-
+  OnSelectPlace(place: Place) {
+    this.placesService.addPlaceToUserPlaces(place.id);
+  }
 }
