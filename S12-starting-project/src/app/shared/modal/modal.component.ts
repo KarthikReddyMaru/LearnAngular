@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-modal',
@@ -10,9 +10,14 @@ import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 export class ModalComponent implements AfterViewInit {
 
   @ViewChild('dialog') dialog!: ElementRef<HTMLDialogElement>;
+  @Output() closeDialog = new EventEmitter<void>();
 
   ngAfterViewInit(): void {
     this.dialog.nativeElement.showModal();
+  }
+
+  onCloseDialog() {
+    this.closeDialog.emit();
   }
 
 }
