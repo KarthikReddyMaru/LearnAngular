@@ -1,4 +1,11 @@
 <app-places-container title="Available Places">
+
+  @if (loading() && !error()) {
+    <p class="fallback-text">Please wait...</p>  
+  } @else if (error()) {
+    <p class="fallback-text">{{ error() }}</p>
+  }
+
   @if (places()) {
   <app-places [places]="places()!" />
   } @else if (places()?.length === 0) {
