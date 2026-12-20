@@ -2,7 +2,7 @@ import { DestroyRef, inject, Injectable, signal } from '@angular/core';
 
 import { Place } from './place.model';
 import { HttpClient } from '@angular/common/http';
-import { catchError, map, Observable, throwError } from 'rxjs';
+import { catchError, map, Observable, tap, throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -10,20 +10,32 @@ import { catchError, map, Observable, throwError } from 'rxjs';
 export class PlacesService {
 
   private httpClient = inject(HttpClient);
-  private destroyRef = inject(DestroyRef);
 
   private baseUrl = 'http://localhost:3000';
+  private userPlaces = signal<Place[]>([]);
+  loadedUserPlaces = this.userPlaces.asReadonly();
 
   loadAvailablePlaces() {
     return this.fetchPlaces("/places", "Unable to load available places.");
   }
 
   loadUserPlaces() {
-    return this.fetchPlaces("/user-places", "Unable to load fav places.");
+    return this.fetchPlaces("/user-places", "Unable to load fav places.")
+      .pipe(tap(userPlaces => this.userPlaces.set(userPlaces)));
   }
 
-  addPlaceToUserPlaces(placeId: string) {
-    return this.httpClient.put(this.baseUrl + '/user-places', { placeId }).subscribe();
+  addPlaceToUserPlaces(place: Place) {
+
+    return this.httpClient.put(this.baseUrl + '/user-places', { placeId: place.id }, { observe: 'body' })
+      .pipe(
+        tap({
+          next: (data) => {
+            if (!this.userPlaces().some(p => p.id == place.id)) {
+              this.userPlaces.update(places => [...places, place]);
+            }
+          }
+        })
+      );
   }
 
   removeUserPlace(place: Place) { }

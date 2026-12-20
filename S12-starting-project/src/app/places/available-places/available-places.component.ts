@@ -32,6 +32,6 @@ export class AvailablePlacesComponent implements OnInit {
   }
 
   OnSelectPlace(place: Place) {
-    this.placesService.addPlaceToUserPlaces(place.id);
+    this.placesService.addPlaceToUserPlaces(place).subscribe();
   }
 }

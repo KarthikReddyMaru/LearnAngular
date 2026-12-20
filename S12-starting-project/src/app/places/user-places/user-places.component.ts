@@ -17,14 +17,13 @@ export class UserPlacesComponent implements OnInit {
   private placesService = inject(PlacesService);
   private destroyRef = inject(DestroyRef);
 
-  places = signal<Place[] | undefined>(undefined);
+  places = this.placesService.loadedUserPlaces;
   loading = signal<boolean>(true);
   error = signal<string | undefined>(undefined);
 
   ngOnInit(): void {
     const subscription = this.placesService.loadUserPlaces()
       .subscribe({
-        next: (res) => { this.places.set(res); },
         complete: () => this.loading.set(false),
         error: (e: Error) => this.error.set(e.message)
       });
