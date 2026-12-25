@@ -1,5 +1,11 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+
+
+function shouldContainQuestionMark(control: AbstractControl<string>) {
+  if (control.value.includes('?')) return null;
+  return { doesNotContainQuestionMark: true };
+}
 
 @Component({
   selector: 'app-login',
@@ -15,7 +21,7 @@ export class LoginComponent {
       validators: [Validators.email, Validators.required]
     }),
     'password': new FormControl<string>('', {
-      validators: [Validators.minLength(6), Validators.required]
+      validators: [Validators.minLength(6), Validators.required, shouldContainQuestionMark]
     })
   });
 
