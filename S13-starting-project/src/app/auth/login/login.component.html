@@ -1,17 +1,25 @@
-<form>
+<form #form="ngForm" (ngSubmit)="onSubmit(form)">
   <h2>Login</h2>
 
   <div class="control-row">
     <div class="control no-margin">
       <label for="email">Email</label>
-      <input id="email" type="email" />
+      <input id="email" type="email" name="email" email ngModel required/>
     </div>
 
     <div class="control no-margin">
       <label for="password">Password</label>
-      <input id="password" type="password" />
+      <input id="password" type="password" name="password" required minlength="6" ngModel />
     </div>
 
     <button class="button">Login</button>
   </div>
+
+  @if (
+    form.form.controls["email"]?.touched &&
+    form.form.controls["password"]?.touched &&
+    form.form.invalid
+  ) {
+    <p class="control-error">Invalid details</p>
+  }
 </form>
