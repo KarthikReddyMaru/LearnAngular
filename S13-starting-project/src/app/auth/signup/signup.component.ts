@@ -1,5 +1,18 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { Observable, of } from 'rxjs';
+
+function equalControls(ctl1: string, ctl2: string) {
+  return (control: AbstractControl): ValidationErrors => {
+    const val1 = control.get(ctl1)?.value;
+    const val2 = control.get(ctl2)?.value;
+    if (val1 === val2) {
+      console.log('VALUES MATCHED');
+      return {};
+    }
+    return { valuesNotMatched: true };
+  };
+}
 
 @Component({
   selector: 'app-signup',
@@ -23,6 +36,8 @@ export class SignupComponent implements OnInit {
       'confirmPassword': new FormControl<string>('', {
         validators: [Validators.minLength(6), Validators.required]
       })
+    }, {
+      validators: [equalControls('password', 'confirmPassword')]
     }),
 
     'firstName': new FormControl<string>(''),
@@ -51,15 +66,8 @@ export class SignupComponent implements OnInit {
   }
 
   get isPasswordInvalid() {
-    const form = this.formGroup.controls.passwords.controls;
-    const isPasswordValid = form.password.touched &&
-      form.password.dirty &&
-      form.password.invalid;
-    const isConfirmPasswordValid = form.confirmPassword.touched &&
-      form.confirmPassword.dirty &&
-      form.confirmPassword.invalid;
-    const doTheyMatch = form.password === form.confirmPassword;
-    return isPasswordValid || isConfirmPasswordValid || doTheyMatch;
+    const form = this.formGroup.controls.passwords;
+    return form.dirty && form.invalid && form.touched;
   }
 
   onSubmit() {
