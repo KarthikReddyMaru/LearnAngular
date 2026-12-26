@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { Observable, of } from 'rxjs';
 
 
 function shouldContainQuestionMark(control: AbstractControl<string>) {
@@ -7,6 +8,11 @@ function shouldContainQuestionMark(control: AbstractControl<string>) {
   return { doesNotContainQuestionMark: true };
 }
 
+function asyncCustomEmailValidation(control: AbstractControl<string>): Observable<ValidationErrors> {
+  if (control.value === 'test@test.com')
+    return of({ 'validEmail' : false })
+  return of({});
+}
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -18,7 +24,8 @@ export class LoginComponent {
 
   formGroup = new FormGroup({
     'email': new FormControl<string>('', {
-      validators: [Validators.email, Validators.required]
+      validators: [Validators.email, Validators.required],
+      asyncValidators: [asyncCustomEmailValidation]
     }),
     'password': new FormControl<string>('', {
       validators: [Validators.minLength(6), Validators.required, shouldContainQuestionMark]
