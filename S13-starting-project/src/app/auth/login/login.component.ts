@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
-import { Observable, of } from 'rxjs';
+import { debounceTime, Observable, of } from 'rxjs';
 
 
 function shouldContainQuestionMark(control: AbstractControl<string>) {
@@ -10,7 +10,7 @@ function shouldContainQuestionMark(control: AbstractControl<string>) {
 
 function asyncCustomEmailValidation(control: AbstractControl<string>): Observable<ValidationErrors> {
   if (control.value === 'test@test.com')
-    return of({ 'validEmail' : false })
+    return of({ 'validEmail': false })
   return of({});
 }
 @Component({
@@ -20,7 +20,7 @@ function asyncCustomEmailValidation(control: AbstractControl<string>): Observabl
   styleUrl: './login.component.css',
   imports: [ReactiveFormsModule]
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
 
   formGroup = new FormGroup({
     'email': new FormControl<string>('', {
@@ -33,6 +33,23 @@ export class LoginComponent {
   });
 
   constructor() { }
+
+  ngOnInit(): void {
+    const savedEmail = window.localStorage.getItem('email');
+    if (savedEmail) {
+      this.formGroup.patchValue({
+        'email': savedEmail
+      });
+    }
+
+    this.formGroup.valueChanges
+      .pipe(debounceTime(500))
+      .subscribe(control => {
+        const email = control.email;
+        if (email)
+          window.localStorage.setItem('email', email);
+      })
+  }
 
   get isEmailInvalid() {
     return this.formGroup.controls.email.touched &&
