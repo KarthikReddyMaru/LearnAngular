@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, Input, Signal } from '@angular/core';
 
 import { TaskComponent } from './task/task.component';
 import { Task } from './task/task.model';
+import { TasksService } from './tasks.service';
 
 @Component({
   selector: 'app-tasks',
@@ -11,5 +12,14 @@ import { Task } from './task/task.model';
   imports: [TaskComponent],
 })
 export class TasksComponent {
-  userTasks: Task[] = [];
+
+  private tasksService = inject(TasksService);
+
+  @Input({ required: true }) userId!: string;
+
+  get userTasks(): Signal<Task[]> {
+    return computed(() => this.tasksService.allTasks().filter(t => t.userId === this.userId));
+  }
+
+
 }
