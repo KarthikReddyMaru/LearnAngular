@@ -1,23 +1,25 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
+import { ActivatedRoute, Router } from '@angular/router';
 import { TasksService } from '../tasks.service';
-import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-new-task',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule],
   templateUrl: './new-task.component.html',
   styleUrl: './new-task.component.css',
 })
 export class NewTaskComponent {
+
   userId = input.required<string>();
   enteredTitle = signal('');
   enteredSummary = signal('');
   enteredDate = signal('');
 
   private tasksService = inject(TasksService);
+  private activatedRoute = inject(ActivatedRoute);
   private router = inject(Router);
 
   onSubmit() {
@@ -30,5 +32,11 @@ export class NewTaskComponent {
       this.userId()
     );
     this.router.navigate(['/users', this.userId(), 'tasks'], { replaceUrl: false })
+  }
+
+  onCancel() {
+    this.router.navigate(['../'], {
+      relativeTo: this.activatedRoute
+    });
   }
 }

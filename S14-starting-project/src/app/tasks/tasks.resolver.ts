@@ -22,7 +22,7 @@ export const tasksMatchResolver: CanMatchFn = (route, segments) => {
     // console.log(segments);
     const router = inject(Router);
     const val = Math.random();
-    if (val < 0.5)
+    if (val < 1)
         return true;
     return router.createUrlTree(['/unauthorised']);
 }
