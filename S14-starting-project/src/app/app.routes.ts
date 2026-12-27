@@ -3,8 +3,9 @@ import { NoTaskComponent } from "./tasks/no-task/no-task.component";
 import { UserTasksComponent } from "./users/user-tasks/user-tasks.component";
 import { TasksComponent } from "./tasks/tasks.component";
 import { NewTaskComponent } from "./tasks/new-task/new-task.component";
-import { userTasksResolver } from "./tasks/tasks.resolver";
+import { tasksMatchResolver, userTasksResolver } from "./tasks/tasks.resolver";
 import { userResolver } from "./users/user-tasks/user-tasks.resolver";
+import { NotFoundComponent } from "./shared/not-found/not-found.component";
 
 export const routes: Routes = [
     {
@@ -27,12 +28,18 @@ export const routes: Routes = [
                 resolve: {
                     'userTasks': userTasksResolver 
                 },
-                runGuardsAndResolvers: 'paramsOrQueryParamsChange'
+                runGuardsAndResolvers: 'paramsOrQueryParamsChange',
+                title: 'Tasks',
+                canMatch: [tasksMatchResolver]
             },
             {
                 path: 'tasks/new',
                 component: NewTaskComponent
             }
         ]
+    },
+    {
+        path: '**',
+        component: NotFoundComponent
     }
 ]
