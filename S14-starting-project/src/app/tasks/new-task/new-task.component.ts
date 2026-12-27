@@ -17,6 +17,7 @@ export class NewTaskComponent {
   enteredTitle = signal('');
   enteredSummary = signal('');
   enteredDate = signal('');
+  isSubmittingTheForm = false;
 
   private tasksService = inject(TasksService);
   private activatedRoute = inject(ActivatedRoute);
@@ -31,6 +32,7 @@ export class NewTaskComponent {
       },
       this.userId()
     );
+    this.isSubmittingTheForm = true;
     this.router.navigate(['/users', this.userId(), 'tasks'], { replaceUrl: false })
   }
 

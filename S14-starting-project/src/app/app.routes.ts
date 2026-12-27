@@ -6,6 +6,7 @@ import { NewTaskComponent } from "./tasks/new-task/new-task.component";
 import { tasksMatchResolver, userTasksResolver } from "./tasks/tasks.resolver";
 import { userResolver } from "./users/user-tasks/user-tasks.resolver";
 import { NotFoundComponent } from "./shared/not-found/not-found.component";
+import { newTaskDeactivateResolver } from "./tasks/new-task/new-task.resolver";
 
 export const routes: Routes = [
     {
@@ -34,7 +35,8 @@ export const routes: Routes = [
             },
             {
                 path: 'tasks/new',
-                component: NewTaskComponent
+                component: NewTaskComponent,
+                canDeactivate: [newTaskDeactivateResolver]
             }
         ]
     },
