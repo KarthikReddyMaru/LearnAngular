@@ -10,18 +10,9 @@ import { ActivatedRoute, RouterOutlet, RouterLink } from '@angular/router';
   styleUrl: './user-tasks.component.css',
   imports: [RouterOutlet, RouterLink],
 })
-export class UserTasksComponent implements OnInit {
+export class UserTasksComponent {
 
-  private usersService = inject(UsersService);
-  private activatedRoute = inject(ActivatedRoute);
+  @Input({ required: true }) userId!: string;
+  @Input({ required: true }) user?: User;
 
-  // @Input({ required: true }) userId!: string;
-  public user?: User;
-
-  ngOnInit(): void {
-    this.activatedRoute.paramMap.subscribe(paramMap => {
-      const userId = paramMap.get('userId');
-      this.user = this.usersService.users.find(u => u.id === userId);
-    })
-  }
 }

@@ -3,6 +3,8 @@ import { NoTaskComponent } from "./tasks/no-task/no-task.component";
 import { UserTasksComponent } from "./users/user-tasks/user-tasks.component";
 import { TasksComponent } from "./tasks/tasks.component";
 import { NewTaskComponent } from "./tasks/new-task/new-task.component";
+import { userTasksResolver } from "./tasks/tasks.resolver";
+import { userResolver } from "./users/user-tasks/user-tasks.resolver";
 
 export const routes: Routes = [
     {
@@ -12,10 +14,20 @@ export const routes: Routes = [
     {
         path: 'users/:userId',
         component: UserTasksComponent,
+        resolve: {
+            'user': userResolver
+        },
         children: [
             {
                 path: 'tasks',
-                component: TasksComponent
+                component: TasksComponent,
+                data: {
+                    'msg': 'Hello'
+                },
+                resolve: {
+                    'userTasks': userTasksResolver 
+                },
+                runGuardsAndResolvers: 'paramsOrQueryParamsChange'
             },
             {
                 path: 'tasks/new',
