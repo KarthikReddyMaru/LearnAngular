@@ -8,3 +8,12 @@ ul {
   max-height: 50vh;
   overflow: auto;
 }
+
+a {
+  text-decoration: none;
+  color: blueviolet;
+}
+
+a:hover, a:active {
+  color: #c661b5;
+}
