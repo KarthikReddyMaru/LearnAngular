@@ -1,7 +1,6 @@
 import { Routes } from "@angular/router";
 import { NoTaskComponent } from "./tasks/no-task/no-task.component";
 import { UserTasksComponent } from "./users/user-tasks/user-tasks.component";
-import { TasksComponent } from "./tasks/tasks.component";
 import { NewTaskComponent } from "./tasks/new-task/new-task.component";
 import { tasksMatchResolver, userTasksResolver } from "./tasks/tasks.resolver";
 import { userResolver } from "./users/user-tasks/user-tasks.resolver";
@@ -22,7 +21,7 @@ export const routes: Routes = [
         children: [
             {
                 path: 'tasks',
-                component: TasksComponent,
+                loadComponent: () => import('../app/tasks/tasks.component').then(mod => mod.TasksComponent),
                 data: {
                     'msg': 'Hello'
                 },
