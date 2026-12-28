@@ -1,11 +1,9 @@
 import { Routes } from "@angular/router";
+import { NotFoundComponent } from "./shared/not-found/not-found.component";
 import { NoTaskComponent } from "./tasks/no-task/no-task.component";
 import { UserTasksComponent } from "./users/user-tasks/user-tasks.component";
-import { NewTaskComponent } from "./tasks/new-task/new-task.component";
-import { tasksMatchResolver, userTasksResolver } from "./tasks/tasks.resolver";
 import { userResolver } from "./users/user-tasks/user-tasks.resolver";
-import { NotFoundComponent } from "./shared/not-found/not-found.component";
-import { newTaskDeactivateResolver } from "./tasks/new-task/new-task.resolver";
+import { tasksRoutes } from "./tasks/tasks.routes";
 
 export const routes: Routes = [
     {
@@ -18,26 +16,7 @@ export const routes: Routes = [
         resolve: {
             'user': userResolver
         },
-        children: [
-            {
-                path: 'tasks',
-                loadComponent: () => import('../app/tasks/tasks.component').then(mod => mod.TasksComponent),
-                data: {
-                    'msg': 'Hello'
-                },
-                resolve: {
-                    'userTasks': userTasksResolver 
-                },
-                runGuardsAndResolvers: 'always',
-                title: 'Tasks',
-                canMatch: [tasksMatchResolver]
-            },
-            {
-                path: 'tasks/new',
-                component: NewTaskComponent,
-                canDeactivate: [newTaskDeactivateResolver]
-            }
-        ]
+        loadChildren: () => import('../app/tasks/tasks.routes').then(mod => mod.tasksRoutes)
     },
     {
         path: '**',
