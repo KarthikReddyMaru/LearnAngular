@@ -29,7 +29,7 @@ export const routes: Routes = [
                 resolve: {
                     'userTasks': userTasksResolver 
                 },
-                runGuardsAndResolvers: 'paramsOrQueryParamsChange',
+                runGuardsAndResolvers: 'always',
                 title: 'Tasks',
                 canMatch: [tasksMatchResolver]
             },
