@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 import { Store } from '@ngrx/store';
-import { IncrementAction } from '../counter-store/counter.action';
+import { DecrementAction, IncrementAction } from '../counter-store/counter.action';
 
 @Component({
   selector: 'app-counter-controls',
@@ -14,10 +14,10 @@ export class CounterControlsComponent {
   constructor(private store: Store) { }
 
   increment() {
-    this.store.dispatch(new IncrementAction(2));
+    this.store.dispatch(new IncrementAction(1));
   }
 
   decrement() {
-
+    this.store.dispatch(new DecrementAction(1));
   }
 }
